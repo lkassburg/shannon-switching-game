@@ -497,7 +497,6 @@ function draw_gamegraph(ctx, w::Int32, h::Int32,                    #Int32 verwe
             draw_small_vertex(ctx, real_x, real_y)
         end
 
-        draw_weight_box(ctx, real_x, real_y, Float64(id))
     end
 
   #Kanten und ggf. Gewichte zeichnen
@@ -615,7 +614,7 @@ function dist_click_edge(x::Float64, y::Float64, w::Int32, h::Int32, pos_and_ctr
     end
 end
 
-function run_game(state::GameState = new_game(random_graph(15, 40, weighted=false)))
+function run_game(state::GameState = new_game(random_graph(15, 40, weighted=true)))
     state_obs = Observable(state)
     win          = GtkWindow("Shannon_Switching_Game", FIELD_WIDTH, FIELD_HEIGHT + 110)
     vbox         = GtkBox(:v)
@@ -720,7 +719,7 @@ function run_game(state::GameState = new_game(random_graph(15, 40, weighted=fals
 
     #Reset button
     signal_connect(btn, "clicked") do _
-        new_graph    = random_graph(15, 40, weighted=false)
+        new_graph    = random_graph(15, 40, weighted=true)
         layout_obs[] = construct_gamegraph(new_graph)
         state_obs[]  = new_game(new_graph)
         maybe_ai_move()
