@@ -1,46 +1,97 @@
 # Shannon Switching Game
 
-Ein in Julia entwickeltes Studienprojekt mit grafischer Oberfläche für das Shannon Switching Game. Das Projekt entstand als Teamarbeit; mein Schwerpunkt war die grafische Oberfläche und ihre Anbindung an die Spiellogik.
+Julia-Teamprojekt aus Computerorientierter Mathematik an der TU Berlin mit grafischer Oberfläche, einer klassischen Short-Strategie und eigenen Heuristiken für gewichtete Graphen.
+
+## Spiel
+
+Short und Cut wählen abwechselnd eine neutrale Kante in einem ungerichteten Graphen. Short beginnt und sichert Kanten, um die Knoten `s` und `t` zu verbinden. Cut entfernt Kanten und gewinnt, sobald keine Verbindung mehr möglich ist.
+
+## Strategien
+
+- **Ungewichtet:** Die Short-Strategie nutzt zwei Spannbäume und den Austausch von Baumkanten zur Zugauswahl.
+- **Gewichtet:** Eigene Teamheuristiken kombinieren die Baumstruktur mit einer Bewertung von Wegkosten, gesicherten Short-Kanten und den Auswirkungen möglicher Cut-Züge. Strategien für Short und Cut sind im Quellcode enthalten.
+
+## Mein Beitrag
+
+Mein Schwerpunkt war die grafische Oberfläche mit **Gtk4 und Cairo** und ihre Anbindung an die Spiellogik:
+
+- Darstellung des Graphen mit Kantenzuständen und Gewichten.
+- Erkennung angeklickter Kanten und Verarbeitung menschlicher Spielzüge.
+- Aktualisierung von Spielstand und Gewinneranzeige sowie Reset-Funktion.
+- Anbindung der ungewichteten Short-Strategie als Computergegner.
 
 ## Installation und Start
 
-Getestet mit Julia 1.12.6. Im heruntergeladenen Projektordner ein Terminal öffnen und die benötigten Pakete installieren:
+Voraussetzung ist eine installierte Julia-Version. Die vorliegende Fassung wurde mit **Julia 1.12.6** getestet.
 
-```sh
-julia --project=. -e 'using Pkg; Pkg.instantiate()'
-```
+Das Repository herunterladen oder klonen. Anschließend ein Terminal im Projektordner öffnen. In diesem Ordner liegen `Project.toml` und `Manifest.toml`.
 
-Anschließend Julia mit der Projektumgebung starten:
+Julia mit der Projektumgebung starten:
 
 ```sh
 julia --project=.
 ```
 
-Am Julia-Prompt (`julia>`) eingeben:
+Am Julia-Prompt die benötigten Pakete installieren. Das ist insbesondere beim ersten Start erforderlich:
+
+```julia
+import Pkg
+Pkg.instantiate()
+```
+
+Danach das Modul laden und das Spielfenster öffnen:
 
 ```julia
 using ShannonSwitching
 ShannonSwitching.run_game()
 ```
 
-Die Julia-Sitzung während des Spielens geöffnet lassen. Der Standardstart erzeugt einen ungewichteten Graphen. „Computer Short“ aktiviert den Short-Computergegner; Cut wird von einem Menschen gespielt. „Computer Cut“ ist derzeit nicht implementiert und muss ausgeschaltet bleiben.
+Die Julia-Sitzung während des Spielens geöffnet lassen. `Project.toml` beschreibt die benötigten Pakete. `Manifest.toml` hält die konkreten Paketversionen der getesteten Umgebung fest.
 
-## Projektdateien
+## Bedienung und aktueller Funktionsumfang
 
-- `src/`: Spiellogik, Oberfläche und Strategien.
-- `test/`: die beiden ausgewählten, erfolgreich ausgeführten Testdateien.
-- `Project.toml`: Projektmetadaten und direkte Paketabhängigkeiten.
-- `Manifest.toml`: die konkreten Paketversionen der getesteten Umgebung.
-- `.gitignore`: Regeln zum Ignorieren lokaler Verwaltungs- und Editor-Dateien bei der Arbeit mit Git.
+- **Kanten anklicken:** Führt einen menschlichen Zug auf einer neutralen Kante aus.
+- **Computer Short:** Aktiviert den ungewichteten Short-Computergegner. Wenn Short am Zug ist, erfolgt die Zugauswahl automatisch.
+- **Reset:** Startet eine neue Partie auf einem ungewichteten Zufallsgraphen.
+- **Computer Cut:** Die Checkbox ist vorhanden, aber nicht mit einem Computergegner verbunden. Sie muss ausgeschaltet bleiben, damit menschliche Cut-Züge möglich sind.
+
+Der Standardstart verwendet einen ungewichteten Graphen. Ein gewichtetes Spiel für zwei menschliche Spieler lässt sich am Julia-Prompt so starten:
+
+```julia
+ShannonSwitching.run_game(
+    ShannonSwitching.new_game(
+        ShannonSwitching.random_graph(15, 40; weighted=true)
+    )
+)
+```
+
+Bei diesem Start beide Computeroptionen ausgeschaltet lassen. Die GUI ruft für Computer Short immer `short_strategy` auf und berücksichtigt damit keine Kantengewichte. Die gewichtete Strategie `weighted_short` ist nicht an die GUI angebunden. Reset erzeugt wieder einen ungewichteten Graphen.
+
+## Projektstruktur
+
+| Datei oder Ordner | Inhalt |
+| --- | --- |
+| `src/ShannonSwitching.jl` | Modul und Einbindung der Projektbestandteile |
+| `src/game.jl` | Datenstrukturen, Graphenerzeugung, Spielzüge und Gewinnerkennung |
+| `src/gui.jl` | Grafische Oberfläche und Verarbeitung von Benutzereingaben |
+| `src/unweighted_short_strategy_v2.jl` | Klassische Short-Strategie und gemeinsame Graphenhilfsfunktionen |
+| `src/weighted_short_strategy.jl` | Wegbewertung und gewichtete Strategien |
+| `test/` | Tests der Spiellogik und vollständiger Partien der Short-Strategie |
+| `Project.toml` | Projektmetadaten und direkte Paketabhängigkeiten |
+| `Manifest.toml` | Konkrete Versionen der Paketabhängigkeiten |
+| `.gitignore` | Regeln für lokale Verwaltungs- und Editor-Dateien |
 
 ## Tests
 
-Die Tests wurden von meinen Teammitgliedern mithilfe generativer KI erstellt. Die beiden enthaltenen Testdateien wurden in der für dieses Repository vorbereiteten Fassung separat erfolgreich ausgeführt (Julia 1.12.6).
+Die Tests wurden mit Hilfe von KI erstellt. Beide Testdateien bestanden im Testlauf mit Julia 1.12.6.
 
-- `test/runtests_alt.jl`: 19 Prüfungen zu Graphenerzeugung, Spielzustand, legalen Zügen, Zugausführung und Gewinnerkennung.
-- `test/runtestscopy3.jl`: 150 vollständige Partien der ungewichteten Short-Strategie gegen zufällige Cut-Züge auf zehn kleinen, laut separater Minimax-Berechnung für Short gewinnbaren Startgraphen; insgesamt 151 erfolgreiche Prüfungen. Dies ist kein Beweis allgemeiner Optimalität.
+`test/runtests_alt.jl` prüft Graphenerzeugung, Kantengewichte, Initialisierung des Spielzustands, legale Züge, Zustandsänderungen nach einem Zug und die Gewinnerkennung. Die Datei enthält 19 Prüfungen.
 
-Ausführen im Projektverzeichnis, jeweils als separater Prozess:
+`test/runtestscopy3.jl` spielt 150 vollständige Partien der ungewichteten Short-Strategie gegen zufällige Cut-Züge auf zehn kleinen Graphen. Eine separate Minimax-Berechnung prüft vorab, ob Short auf dem jeweiligen Startgraphen gewinnen kann. Die Datei enthält insgesamt 151 Prüfungen. Die Zufallsversuche verwenden einen festen Seed zur Reproduzierbarkeit.
+
+Die Partientests prüfen konkrete Fälle und belegen keine allgemeine Optimalität. Die gewichteten Strategien werden durch diese Partientests nicht geprüft.
+
+Nach der Installation der Pakete im normalen Terminal aus dem Projektordner ausführen. Jeder Befehl startet einen eigenen Julia-Prozess:
 
 ```sh
 julia --project=. test/runtests_alt.jl
