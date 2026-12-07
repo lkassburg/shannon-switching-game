@@ -1,0 +1,20 @@
+name = "ShannonSwitching"
+uuid = "a6682921-8313-470f-bd4c-37e3fb294306"
+version = "0.1.0"
+authors = ["Darius Hartig", "Elias Hartig", "Lennart Kaßburg"]
+
+[deps]
+Cairo = "159f3aea-2a34-519c-b102-8c37f9878175"
+Graphs = "86223c79-3864-5bf0-83f7-82e725a168b6"
+Gtk4 = "9db2cae5-386f-4011-9d63-a5602296539b"
+GtkObservables = "8710efd8-4ad6-11eb-33ea-2d5ceb25a41c"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+Cairo = "1.1.1"
+Graphs = "1.14.0"
+Gtk4 = "0.7.12"
+GtkObservables = "2.2.2"
+LinearAlgebra = "1.12.0"
+Test = "1.11.0"
