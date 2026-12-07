@@ -1,6 +1,6 @@
 # Shannon Switching Game
 
-A Julia team project for the Computer-Oriented Mathematics course at TU Berlin, featuring a graphical interface, a classical Short strategy and our own heuristics for weighted graphs.
+A team project written in Julia for the Computer-Oriented Mathematics course at TU Berlin, featuring a graphical interface, a classical Short strategy and our own heuristics for weighted graphs.
 
 ## Game
 
@@ -13,11 +13,11 @@ Short and Cut take turns choosing a neutral edge in an undirected graph. Short m
 
 ## My contribution
 
-My main contribution was the graphical interface using **Gtk4 and Cairo** and its connection to the game logic:
+My main contribution was developing the graphical interface with **Gtk4 and Cairo** and connecting it to the game logic:
 
 - Drawing the graph with edge states and weights.
 - Detecting clicked edges and processing human moves.
-- Updating the game status and winner display, and implementing the reset function.
+- Updating the game status and winner display and implementing the reset function.
 - Connecting the unweighted Short strategy as a computer opponent.
 
 The `docs` folder contains a screenshot of the weighted game's interface.
@@ -87,9 +87,9 @@ Leave both computer options switched off for this setup. The GUI always calls `s
 
 ## Tests
 
-The tests were created with the help of AI. Both test files passed when run with Julia 1.12.6.
+The tests were created with the help of AI. All tests in both files passed when run with Julia 1.12.6.
 
-`test/runtests_alt.jl` checks graph generation, edge weights, initial game state, legal moves, state changes after a move and winner detection. The file contains 19 checks.
+`test/runtests_alt.jl` checks graph generation, edge weights, the initial game state, legal moves, state changes after a move and winner detection. The file contains 19 checks.
 
 `test/runtestscopy3.jl` runs 150 complete games of the unweighted Short strategy against random Cut moves on ten small graphs. A separate minimax calculation first checks whether Short can win on each starting graph. The file contains 151 checks in total. The random trials use a fixed seed for reproducibility.
 
