@@ -2,6 +2,7 @@
 
 Julia-Teamprojekt aus Computerorientierter Mathematik an der TU Berlin mit grafischer Oberfläche, einer klassischen Short-Strategie und eigenen Heuristiken für gewichtete Graphen.
 
+
 ## Spiel
 
 Short und Cut wählen abwechselnd eine neutrale Kante in einem ungerichteten Graphen. Short beginnt und sichert Kanten, um die Knoten `s` und `t` zu verbinden. Cut entfernt Kanten und gewinnt, sobald keine Verbindung mehr möglich ist.
@@ -19,6 +20,8 @@ Mein Schwerpunkt war die grafische Oberfläche mit **Gtk4 und Cairo** und ihre A
 - Erkennung angeklickter Kanten und Verarbeitung menschlicher Spielzüge.
 - Aktualisierung von Spielstand und Gewinneranzeige sowie Reset-Funktion.
 - Anbindung der ungewichteten Short-Strategie als Computergegner.
+
+Im Ordner `docs` liegt ein Screenshot der Oberfläche des gewichteten Spiels.
 
 ## Installation und Start
 
@@ -50,12 +53,14 @@ Die Julia-Sitzung während des Spielens geöffnet lassen. `Project.toml` beschre
 
 ## Bedienung und aktueller Funktionsumfang
 
+Für das standardmäßig gewichtete Spiel beide Computeroptionen ausgeschaltet lassen. Computer Short berücksichtigt derzeit keine Kantengewichte.
+
 - **Kanten anklicken:** Führt einen menschlichen Zug auf einer neutralen Kante aus.
 - **Computer Short:** Aktiviert den ungewichteten Short-Computergegner. Wenn Short am Zug ist, erfolgt die Zugauswahl automatisch.
-- **Reset:** Startet eine neue Partie auf einem ungewichteten Zufallsgraphen.
+- **Reset:** Startet eine neue Partie auf einem gewichteten Zufallsgraphen.
 - **Computer Cut:** Die Checkbox ist vorhanden, aber nicht mit einem Computergegner verbunden. Sie muss ausgeschaltet bleiben, damit menschliche Cut-Züge möglich sind.
 
-Der Standardstart verwendet einen ungewichteten Graphen. Ein gewichtetes Spiel für zwei menschliche Spieler lässt sich am Julia-Prompt so starten:
+Der Standardstart verwendet einen gewichteten Graphen. Ein gewichtetes Spiel für zwei menschliche Spieler lässt sich am Julia-Prompt so starten:
 
 ```julia
 ShannonSwitching.run_game(
@@ -65,7 +70,7 @@ ShannonSwitching.run_game(
 )
 ```
 
-Bei diesem Start beide Computeroptionen ausgeschaltet lassen. Die GUI ruft für Computer Short immer `short_strategy` auf und berücksichtigt damit keine Kantengewichte. Die gewichtete Strategie `weighted_short` ist nicht an die GUI angebunden. Reset erzeugt wieder einen ungewichteten Graphen.
+Bei diesem Start beide Computeroptionen ausgeschaltet lassen. Die GUI ruft für Computer Short immer `short_strategy` auf und berücksichtigt damit keine Kantengewichte. Die gewichtete Strategie `weighted_short` ist nicht an die GUI angebunden. Reset erzeugt wieder einen gewichteten Graphen.
 
 ## Projektstruktur
 
